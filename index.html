@@ -135,13 +135,12 @@
 
   <section class="card about">
     <h2>What is this?</h2>
-    <p>Your block has a tiny NFC chip inside, the same kind of tag that makes tap-to-pay work. Paired with a free app called <b>Foqos</b>, it becomes an off switch for distractions.</p>
-    <p>You pick the apps and websites that eat your time. Tap your phone to the block and they're locked. To get them back, you have to walk over and tap it again.</p>
-    <p>That little bit of friction is the whole idea: just enough of a pause to ask yourself if you really want to open that app.</p>
+    <p>This magnet has a tiny NFC tag attached (the same kind of tag that makes tap-to-pay wor)k. Paired with a free app called <b>Foqos</b>, it can be used as an off switch for distractions (my personal favorite use!). Or, use iPhone Shorcuts to make automatic reminders, or a truly diabolical alarm clock - whatever you need!</p>
+    <p>With Foqos, you pick the apps and websites that eat your time. Tap your phone to the block and they're locked. To get them back, you have to physically tap it again.</p>
+    <p>Follow the steps below to get set up.</p>
     <ul>
-      <li>Uses Apple's own Screen Time controls</li>
+      <li>Uses iPhone Screen Time controls</li>
       <li>Free and open source, with no account, ads or subscription</li>
-      <li>Your data stays on your phone</li>
     </ul>
   </section>
 
@@ -168,7 +167,7 @@
     <div>
       <h2>Make a profile</h2>
       <p>Create a new profile, give it a name, and choose the apps and websites you want blocked.</p>
-      <p class="hint">Start small. You can always add more later.</p>
+      <p class="hint">Start simple. You can always change the settings later.</p>
     </div>
   </section>
 
@@ -186,15 +185,16 @@
       <h2>Tap your block</h2>
       <p>Start the profile, then hold the top of your iPhone to the block. Blocking turns on.</p>
       <p>To unlock, tap the block again.</p>
+      <p> class="hint">You can also create a schedule for each profile in Foqos. For example: My "Lock In" profile is scheduled to run during business hours.</p>
     </div>
   </section>
 
   <section class="card step optional">
     <div class="num">6</div>
     <div>
-      <span class="badge">Optional</span>
+      <span class="badge">Optional, but recommended</span>
       <h2>Make it one-tap</h2>
-      <p>Skip opening Foqos: set up a Shortcuts automation so tapping the block starts or stops blocking on its own.</p>
+      <p>Skip opening the Foqos app: set up a Shortcuts automation so tapping the block starts or stops blocking on its own.</p>
       <ol class="substeps">
         <li>Open the <b>Shortcuts</b> app, go to the <b>Automation</b> tab, and tap <b>+</b>.</li>
         <li>Choose <b>NFC</b>, tap <b>Scan</b>, and hold your phone to the block. Give it a name.</li>
@@ -203,7 +203,8 @@
         <li>Add an <b>If</b> block. If a session is active, add <b>Stop Foqos Profile</b>. Otherwise, add <b>Start Foqos Profile</b>.</li>
         <li>In both actions, tap the profile field, clear it, and pick your profile. Tap <b>Done</b>.</li>
       </ol>
-      <p class="hint">Now one tap toggles blocking. Each block needs its own automation.</p>
+      <p class="hint">Now one tap toggles blocking. Test it out - when you start or stop a session by tapping your block, you'll see a notification on your home screen.</p>
+      <p class="hint">Text me for screenshots of how mine looks if you can't figure out the automation setup.</p>
       <p class="hint">Shortcuts comes with iPhone. If you deleted it, you can get it back:</p>
       <a class="btn" href="https://apps.apple.com/app/shortcuts/id1462947752" target="_blank" rel="noopener">Get Shortcuts on the App Store</a>
     </div>
@@ -213,12 +214,12 @@
     <h2>Tips</h2>
     <ul>
       <li>The NFC reader is at the top edge of the iPhone, so lead with that.</li>
-      <li>It's a magnet: stick it on the fridge or somewhere a few steps away from where you scroll. The walk is the point.</li>
-      <li>Phone case too thick? Hold it a little longer or slide it around the top edge.</li>
+      <li>Stick your magnet on the fridge or somewhere a few steps away from where you usually are.</li>
+      <li>Phone case too thick? Hold it a little longer or slide it around the top edge to activate the tag.</li>
     </ul>
   </section>
 
-  <footer>Made with love · Merry Christmas</footer>
+  <footer><i>Made with love · Merry Christmas</i></footer>
 </main>
 
 <script>
