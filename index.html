@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your block</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6efe4;
+    --card: #fffaf2;
+    --ink: #3b2a1e;
+    --muted: #7a6656;
+    --wood: #c8955c;
+    --wood-dark: #9c6b3a;
+    --accent: #2f6b4f;
+    --line: #ead9c3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Nunito", system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 32px 18px 64px; }
+
+  /* The little wooden block */
+  .block {
+    width: 96px; height: 96px; margin: 8px auto 20px;
+    border-radius: 18px;
+    background:
+      repeating-linear-gradient(100deg, rgba(0,0,0,.05) 0 3px, transparent 3px 11px),
+      linear-gradient(145deg, #dcae74, var(--wood) 55%, var(--wood-dark));
+    box-shadow: 0 10px 0 -2px #7d532b, 0 18px 30px rgba(60,35,15,.25);
+    display: grid; place-items: center;
+    animation: bob 3.2s ease-in-out infinite;
+  }
+  .block span {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 3px solid rgba(255,250,242,.85);
+    position: relative;
+  }
+  .block span::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%;
+    border: 3px solid rgba(255,250,242,.55);
+  }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-2deg); } }
+  @media (prefers-reduced-motion: reduce) { .block { animation: none; } }
+
+  h1 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 800;
+    font-size: 2.1rem; line-height: 1.15; text-align: center; margin: 0 0 8px;
+  }
+  .sub { text-align: center; color: var(--muted); margin: 0 0 28px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; padding: 20px 20px 18px; margin-bottom: 14px;
+    box-shadow: 0 2px 0 var(--line);
+  }
+  .step { display: flex; gap: 14px; }
+  .num {
+    flex: none; width: 34px; height: 34px; border-radius: 10px;
+    background: var(--wood); color: #fffaf2;
+    font-family: "Fraunces", serif; font-weight: 800;
+    display: grid; place-items: center;
+    box-shadow: 0 3px 0 var(--wood-dark);
+  }
+  h2 { font-family: "Fraunces", serif; font-size: 1.15rem; margin: 4px 0 4px; }
+  p { margin: 0 0 6px; }
+  .hint { font-size: .92rem; color: var(--muted); }
+
+  .btn {
+    display: inline-block; margin-top: 8px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 700; padding: 10px 18px; border-radius: 999px;
+    box-shadow: 0 3px 0 #1f4a36;
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #1f4a36; }
+
+  .optional { border-color: var(--wood); }
+  .optional .num { background: var(--accent); box-shadow: 0 3px 0 #1f4a36; }
+  .badge {
+    display: inline-block; font-size: .72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .06em;
+    color: var(--accent); background: #e3efe7;
+    padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
+  }
+  .substeps { margin: 8px 0 6px; padding-left: 20px; }
+  .substeps li { margin-bottom: 6px; }
+  .substeps b { font-weight: 700; }
+
+  .tips { background: transparent; border-style: dashed; }
+  .tips h2 { margin-top: 0; }
+  .tips ul { margin: 6px 0 0; padding-left: 20px; }
+  .tips li { margin-bottom: 6px; }
+
+  footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="block" aria-hidden="true"><span></span></div>
+  <h1 id="greeting">Here's your block</h1>
+  <p class="sub">A little block that puts your phone on pause. Setup takes about three minutes.</p>
+
+  <section class="card step">
+    <div class="num">1</div>
+    <div>
+      <h2>Get the Foqos app</h2>
+      <p>It's free, open source, and uses your iPhone's built-in Screen Time controls.</p>
+      <!-- Replace href with the Foqos App Store link -->
+      <a class="btn" href="https://apps.apple.com/" target="_blank" rel="noopener">Open in App Store</a>
+    </div>
+  </section>
+
+  <section class="card step">
+    <div class="num">2</div>
+    <div>
+      <h2>Allow Screen Time access</h2>
+      <p>Open Foqos and tap through the prompts. When iPhone asks for Screen Time permission, allow it.</p>
+      <p class="hint">This is what lets the app actually block things.</p>
+    </div>
+  </section>
+
+  <section class="card step">
+    <div class="num">3</div>
+    <div>
+      <h2>Make a profile</h2>
+      <p>Create a new profile, give it a name, and choose the apps and websites you want blocked.</p>
+      <p class="hint">Start small. You can always add more later.</p>
+    </div>
+  </section>
+
+  <section class="card step">
+    <div class="num">4</div>
+    <div>
+      <h2>Choose NFC</h2>
+      <p>When it asks how you want to start and stop blocking, pick the NFC option and save.</p>
+    </div>
+  </section>
+
+  <section class="card step">
+    <div class="num">5</div>
+    <div>
+      <h2>Tap your block</h2>
+      <p>Start the profile, then hold the top of your iPhone to the block. Blocking turns on.</p>
+      <p>To unlock, tap the block again.</p>
+    </div>
+  </section>
+
+  <section class="card step optional">
+    <div class="num">6</div>
+    <div>
+      <span class="badge">Optional</span>
+      <h2>Make it one-tap</h2>
+      <p>Skip opening Foqos: set up a Shortcuts automation so tapping the block starts or stops blocking on its own.</p>
+      <ol class="substeps">
+        <li>Open the <b>Shortcuts</b> app, go to the <b>Automation</b> tab, and tap <b>+</b>.</li>
+        <li>Choose <b>NFC</b>, tap <b>Scan</b>, and hold your phone to the block. Give it a name.</li>
+        <li>Select <b>Run Immediately</b> so it doesn't ask first, then tap <b>Next</b>.</li>
+        <li>Choose <b>New Blank Automation</b>. Search for <b>Foqos</b> and add <b>Check if Foqos Session is Active</b>. Turn off <b>Show When Run</b>.</li>
+        <li>Add an <b>If</b> block. If a session is active, add <b>Stop Foqos Profile</b>. Otherwise, add <b>Start Foqos Profile</b>.</li>
+        <li>In both actions, tap the profile field, clear it, and pick your profile. Tap <b>Done</b>.</li>
+      </ol>
+      <p class="hint">Now one tap toggles blocking. Each block needs its own automation.</p>
+    </div>
+  </section>
+
+  <section class="card tips">
+    <h2>Tips</h2>
+    <ul>
+      <li>The NFC reader is at the top edge of the iPhone, so lead with that.</li>
+      <li>It's a magnet: stick it on the fridge or somewhere a few steps away from where you scroll. The walk is the point.</li>
+      <li>Phone case too thick? Hold it a little longer or slide it around the top edge.</li>
+    </ul>
+  </section>
+
+  <footer>Made with love · Merry Christmas</footer>
+</main>
+
+<script>
+  // Personalize with ?for=Name in the URL (e.g. .../block-setup/?for=Alex)
+  try {
+    const name = new URLSearchParams(location.search).get("for");
+    if (name) {
+      document.getElementById("greeting").textContent =
+        "Here's your block, " + name.slice(0, 40);
+    }
+  } catch (e) {}
+</script>
+</body>
+</html>
